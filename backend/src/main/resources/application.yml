@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: ServicioTecnicoBackend
+  datasource:
+    url: jdbc:mysql://localhost:3306/servicio_tecnico?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Argentina/Mendoza
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+
+server:
+  port: 8080

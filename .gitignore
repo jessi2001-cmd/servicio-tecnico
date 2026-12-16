@@ -1,0 +1,17 @@
+# Java / Maven
+**/target/
+*.jar
+*.war
+.mvn/timing.properties
+
+# Node / Frontend (para cuando sumemos React)
+**/node_modules/
+**/dist/
+.env
+
+# IDEs y Windows
+.vscode/
+.idea/
+*.iml
+Thumbs.db
+.DS_Store
