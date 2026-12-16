@@ -4,7 +4,7 @@
 *.war
 .mvn/timing.properties
 
-# Node / Frontend (para cuando sumemos React)
+# Node / Frontend
 **/node_modules/
 **/dist/
 .env
