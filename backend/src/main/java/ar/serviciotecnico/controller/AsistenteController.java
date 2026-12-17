@@ -8,6 +8,7 @@ import ar.serviciotecnico.dto.AlertaResponse;
 import ar.serviciotecnico.repository.AccesorioRepository;
 import ar.serviciotecnico.repository.OrdenReparacionRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
@@ -24,6 +25,7 @@ public class AsistenteController {
     private final AccesorioRepository accesorioRepository;
 
     @GetMapping("/alertas")
+    @Transactional(readOnly = true)
     public AlertaResponse obtenerAlertas() {
         List<String> admin = new ArrayList<>();
         List<String> tecnico = new ArrayList<>();

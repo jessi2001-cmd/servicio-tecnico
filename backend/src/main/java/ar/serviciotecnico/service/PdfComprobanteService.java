@@ -81,7 +81,7 @@ public class PdfComprobanteService {
                 : (orden.getPresupuestoEstimado() != null ? orden.getPresupuestoEstimado() : BigDecimal.ZERO);
 
             BigDecimal totalPagado = pagos.stream()
-                .map(Pago::getMonto)
+                .map(p -> "DEVOLUCION".equals(String.valueOf(p.getTipoPago())) ? p.getMonto().negate() : p.getMonto())
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
 
             BigDecimal saldoPendiente = presupuesto.subtract(totalPagado).max(BigDecimal.ZERO);
@@ -96,7 +96,7 @@ public class PdfComprobanteService {
 
             for (Pago p : pagos) {
                 agregarCelda(tablaPagos, p.getTipoPago() + " (" + p.getMetodoPago() + ")", textFont);
-                agregarCelda(tablaPagos, "Monto: $" + p.getMonto(), textFont);
+                agregarCelda(tablaPagos, ("DEVOLUCION".equals(String.valueOf(p.getTipoPago())) ? "Monto: -$" : "Monto: $") + p.getMonto(), textFont);
                 agregarCelda(tablaPagos, p.getFechaPago() != null ? p.getFechaPago().format(FMT) : "", textFont);
             }
             document.add(tablaPagos);

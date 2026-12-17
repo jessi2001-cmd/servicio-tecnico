@@ -49,6 +49,7 @@ public class OrdenReparacion {
     @Column(name = "falla_reportada", nullable = false, columnDefinition = "TEXT")
     private String fallaReportada;
 
+    @Builder.Default
     @Column(name = "reparado_previamente", nullable = false)
     private Boolean reparadoPreviamente = false;
 
@@ -61,10 +62,12 @@ public class OrdenReparacion {
     @Column(name = "trabajo_realizado", columnDefinition = "TEXT")
     private String trabajoRealizado;
 
+    @Builder.Default
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private UrgenciaOrden urgencia = UrgenciaOrden.NORMAL;
 
+    @Builder.Default
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private EstadoOrden estado = EstadoOrden.INGRESADO;
@@ -72,15 +75,18 @@ public class OrdenReparacion {
     @Column(name = "presupuesto_estimado", precision = 12, scale = 2)
     private BigDecimal presupuestoEstimado;
 
+    @Builder.Default
     @Column(name = "presupuesto_aceptado", nullable = false)
     private Boolean presupuestoAceptado = false;
 
     @Column(name = "motivo_rechazo")
     private String motivoRechazo;
 
+    @Builder.Default
     @Column(name = "costo_revision", nullable = false, precision = 12, scale = 2)
     private BigDecimal costoRevision = BigDecimal.ZERO;
 
+    @Builder.Default
     @Column(name = "costo_final", nullable = false, precision = 12, scale = 2)
     private BigDecimal costoFinal = BigDecimal.ZERO;
 

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import { Bell, Wrench, ShoppingCart, Users, FileDown, MessageCircle, Plus, RefreshCw } from "lucide-react";
+import { Bell, Wrench, ShoppingCart, Users, FileDown, MessageCircle, Plus, RefreshCw, ClipboardEdit } from "lucide-react";
 import { api } from "./api";
+import OrdenModal from "./OrdenModal";
 import "./index.css";
 
 const ESTADOS = [
@@ -20,6 +21,7 @@ export default function App() {
   const [ordenes, setOrdenes] = useState([]);
   const [clientes, setClientes] = useState([]);
   const [accesorios, setAccesorios] = useState([]);
+  const [ordenActiva, setOrdenActiva] = useState(null);
   const [error, setError] = useState("");
   const [nuevaOrden, setNuevaOrden] = useState({
     clienteId: "",
@@ -47,6 +49,10 @@ export default function App() {
       setOrdenes(or);
       setClientes(cl);
       setAccesorios(ac);
+      if (ordenActiva) {
+        const actualizada = or.find((x) => x.id === ordenActiva.id);
+        if (actualizada) setOrdenActiva(actualizada);
+      }
     } catch (e) {
       setError("No se pudo conectar al backend en http://localhost:8080. Verificá que Spring Boot esté corriendo.");
     }
@@ -130,7 +136,7 @@ export default function App() {
         {tab === "alertas" && (
           <div className="grid-3">
             <section className="card">
-              <h2>Admin</h2>
+              <h2>Administrador</h2>
               {alertas.admin.length === 0 ? <p className="muted">Sin alertas pendientes.</p> :
                 <ul>{alertas.admin.map((a, i) => <li key={i}>{a}</li>)}</ul>}
             </section>
@@ -192,6 +198,7 @@ export default function App() {
                         </select>
                       </td>
                       <td className="actions">
+                        <button className="btn-pri-sm" onClick={() => setOrdenActiva(o)}><ClipboardEdit size={14} /> Gestionar</button>
                         <a className="btn-sec" href={api.pdfUrl(o.id)} target="_blank" rel="noreferrer"><FileDown size={14} /> PDF</a>
                         <a className="btn-wa" href={whatsappLink(o)} target="_blank" rel="noreferrer"><MessageCircle size={14} /> WhatsApp</a>
                       </td>
@@ -274,6 +281,14 @@ export default function App() {
           </>
         )}
       </main>
+
+      {ordenActiva && (
+        <OrdenModal
+          orden={ordenActiva}
+          onClose={() => setOrdenActiva(null)}
+          onSaved={cargarTodo}
+        />
+      )}
     </div>
   );
 }

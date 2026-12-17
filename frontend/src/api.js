@@ -5,7 +5,7 @@ async function req(path, options = {}) {
     headers: { "Content-Type": "application/json" },
     ...options,
   });
-  if (!res.ok) throw new Error(await res.text() || `Error ${res.status}`);
+  if (!res.ok) throw new Error((await res.text()) || `Error ${res.status}`);
   return res.json();
 }
 
@@ -18,5 +18,7 @@ export const api = {
   getOrdenes: () => req("/ordenes"),
   crearOrden: (data) => req("/ordenes", { method: "POST", body: JSON.stringify(data) }),
   actualizarOrden: (id, data) => req(`/ordenes/${id}/diagnostico`, { method: "PATCH", body: JSON.stringify(data) }),
+  getPagosOrden: (ordenId) => req(`/pagos/orden/${ordenId}`),
+  registrarPago: (data) => req("/pagos", { method: "POST", body: JSON.stringify(data) }),
   pdfUrl: (id) => `${API}/ordenes/${id}/pdf`,
 };
