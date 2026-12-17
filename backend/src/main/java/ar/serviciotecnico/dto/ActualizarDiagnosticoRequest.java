@@ -9,5 +9,7 @@ public record ActualizarDiagnosticoRequest(
     EstadoOrden estado,
     BigDecimal presupuestoEstimado,
     Boolean presupuestoAceptado,
+    String motivoRechazo,
+    BigDecimal costoRevision,
     BigDecimal costoFinal
 ) {}

@@ -75,6 +75,12 @@ public class OrdenReparacion {
     @Column(name = "presupuesto_aceptado", nullable = false)
     private Boolean presupuestoAceptado = false;
 
+    @Column(name = "motivo_rechazo")
+    private String motivoRechazo;
+
+    @Column(name = "costo_revision", nullable = false, precision = 12, scale = 2)
+    private BigDecimal costoRevision = BigDecimal.ZERO;
+
     @Column(name = "costo_final", nullable = false, precision = 12, scale = 2)
     private BigDecimal costoFinal = BigDecimal.ZERO;
 
