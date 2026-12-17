@@ -1,3 +1,5 @@
+import CajaTab from "./CajaTab";
+import { Wallet as WalletIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Bell, Wrench, ShoppingCart, Users, FileDown, MessageCircle, Plus, RefreshCw, ClipboardEdit } from "lucide-react";
 import { api } from "./api";
@@ -126,6 +128,7 @@ export default function App() {
           <button className={tab === "ordenes" ? "active" : ""} onClick={() => setTab("ordenes")}><Wrench size={16} /> Órdenes</button>
           <button className={tab === "ventas" ? "active" : ""} onClick={() => setTab("ventas")}><ShoppingCart size={16} /> Stock / Ventas</button>
           <button className={tab === "clientes" ? "active" : ""} onClick={() => setTab("clientes")}><Users size={16} /> Clientes</button>
+        <button className={tab === "caja" ? "active" : ""} onClick={() => setTab("caja")}><WalletIcon size={16} /> Caja</button>
         </nav>
         <button className="btn-sec" onClick={cargarTodo}><RefreshCw size={16} /> Actualizar</button>
       </header>
@@ -133,6 +136,7 @@ export default function App() {
       {error && <div className="alert-error">{error}</div>}
 
       <main className="content">
+      {tab === "caja" && <CajaTab />}
         {tab === "alertas" && (
           <div className="grid-3">
             <section className="card">
